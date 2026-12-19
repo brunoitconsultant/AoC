@@ -1,11 +1,21 @@
-# Ignore everything inside bin/ and build/
-bin/
-build/
+# Ignore all extensionless files (catches 2015D1, 2015D2, etc.)
+*
+!*.*
 
-# Object files and debug symbols
+# Allow subdirectories so src/ and include/ are still tracked
+!*/
+
+# Whitelist your extensionless Makefile
+!Makefile
+
+# Ignore object files, build folders, and debug symbols
 *.o
+*.out
+*.exe
+build/
 *.dSYM/
 
 # Editor backup/swap files
 *.swp
 *~
+
