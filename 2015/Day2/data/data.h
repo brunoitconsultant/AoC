@@ -1,16 +1,6 @@
 #define DATA(...) #__VA_ARGS__
 
-char data[] = DATA(
-3
-1
-1
-2
-1
-9
-7
-8
-);
-/*
+char *data = DATA(
 3x11x24
 13x5x19
 1x9x27
@@ -1011,4 +1001,4 @@ char data[] = DATA(
 3x12x15
 24x25x17
 14x6x11
-*/
+);
