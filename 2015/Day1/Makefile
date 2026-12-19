@@ -1,7 +1,6 @@
 CC = gcc
 CFLAGS = \
 	-std=c89 \
-	-pedantic \
 	-Iinclude \
 	-Wall \
 	-Wextra \
