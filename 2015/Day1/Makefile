@@ -2,6 +2,7 @@ CC = gcc
 CFLAGS = \
 	-std=c89 \
 	-Iinclude \
+	-Idata \
 	-Wall \
 	-Wextra \
 	-Wuninitialized \
@@ -10,16 +11,19 @@ CFLAGS = \
 	-fsanitize=address,undefined \
 	-mcmodel=medium
 
-TARGETS = AoC
+YEAR    := $(notdir $(patsubst %/,%,$(dir $(CURDIR))))
+DAY     := $(subst Day,,$(notdir $(CURDIR)))
+TARGET  := $(YEAR)D$(DAY)
 
-SRCS = $(wildcard src/*.c)
-HDRS = $(wildcard include/*.h)
+SRCS    = $(wildcard src/*.c)
+HDRS    = $(wildcard include/*.h)
+DATA    = $(wildcard data/*.h)
 
-all: $(TARGETS)
+all: $(TARGET)
 
-AoC: $(SRCS) $(HDRS)
-	$(CC) $(CFLAGS) $(SRCS) -o 2015D1 
+$(TARGET): $(SRCS) $(HDRS) $(DATA)
+	$(CC) $(CFLAGS) $(SRCS) -o $(TARGET)
 
 clean:
-	@rm -f $(TARGETS)
+	@rm -f $(TARGET)
 
