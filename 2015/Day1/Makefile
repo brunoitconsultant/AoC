@@ -10,14 +10,14 @@ CFLAGS = \
 	-fsanitize=address,undefined \
 	-mcmodel=medium
 
-TARGETS = floko
+TARGETS = AoC
 
 SRCS = $(wildcard src/*.c)
 HDRS = $(wildcard include/*.h)
 
 all: $(TARGETS)
 
-floko: $(SRCS) $(HDRS)
+AoC: $(SRCS) $(HDRS)
 	$(CC) $(CFLAGS) $(SRCS) -o 2015D1 
 
 clean:
