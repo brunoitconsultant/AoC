@@ -2,6 +2,7 @@ CC = gcc
 CFLAGS = \
 	-std=c89 \
 	-Iinclude \
+	-Idata \
 	-Wall \
 	-Wextra \
 	-Wuninitialized \

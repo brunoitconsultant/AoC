@@ -1,9 +1,7 @@
 #include <stdio.h>
+#include "puzzle.h"
+#include "data.h"
 
-#define DAY             3
-#define MAX_INPUT_SIZE  65536
-
-char *data = "";
 short sizeOf(char *p);
 void solve(char *p, int size, short *a1, short *a2);
 
