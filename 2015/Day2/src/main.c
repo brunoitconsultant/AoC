@@ -22,9 +22,13 @@ int main(){
 }
 
 void solve(char *p, int size, short *a){
-    int i;
-    for(i = 0; i < size; i++)
-        if(*(p + i)!= ' ') { /*printf("data[%d]: %c\n",i, *(p + i));*/ *a = 0; }
+    int i, c = 0;
+    for(i = 0; i < size; i++){
+        if      (i == 0)            printf("\ndata[%d]:\t", c++);
+        else if (*(p + i) == ' ')   { i++; printf("\ndata[%d]:\t", c++); }
+        printf("%c", *(p + i));
+    }
+    printf("\n"); *a = 0;
 }
 
 short sizeOf(char *p){
