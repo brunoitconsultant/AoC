@@ -4,5 +4,5 @@ typedef struct {
     int height;
 } Present;
 
-int surface (Present p);
-int slack   (Present p);
+unsigned short surface (Present p);
+unsigned short slack   (Present p);
