@@ -5,25 +5,24 @@
 
 short sizeOf(char *p);
 short atoi(char *p, unsigned char size, int *out);
-void solve(char *p, unsigned int size, unsigned int *a1);
+void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2);
 
 int main(){
 
-    unsigned int answer1, answer2 = 0;
-    solve(data, sizeOf(data), &answer1);
-    
+    unsigned int answer1, answer2; 
     printf("Welcome to AoC 2015 - Day %d\n", DAY);
     printf("======================================\n");
     printf("Puzzle Data:\n\tAddress:\t%p\n", (void*)data);
     printf("\tPoints to:\t%p\n", (void*)&data);
     printf("\tSize:\t\t%d\n", sizeOf(data));
     printf("======================================\n");
+    solve(data, sizeOf(data), &answer1, &answer2);
     printf("Answers:\n\tPart 1:\t\t%d\n\tPart 2:\t\t%d\n", answer1, answer2);
     printf("======================================\n");
     return 0;
 }
 
-void solve(char *p, unsigned int size, unsigned int *a1){
+void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
     unsigned int i, b, c1, c2, c3, d, z, length, width, height;
     i = b = c1 = c2 = c3 = d = z = length = width = height = 0;
     char tmp[100] = { '\0' };
@@ -48,6 +47,8 @@ void solve(char *p, unsigned int size, unsigned int *a1){
             }
             Present box = { length, width, height };
             *a1 += surface(box) + slack(box);
+            *a2 += 0;
+            printf("box[%d]\n\tdimens:\t%s\n\tlength:\t%d\n\twidth:\t%d\n\theight:\t%d\n\tsurfac:\t%d\n\tslack:\t%d\n", b, tmp, length, width, height, surface(box), slack(box));
         } else tmp[z++] = *(p + i);
     
     }
