@@ -1,14 +1,14 @@
 #include <stdio.h>
 #include "puzzle.h"
-#include "present.h"
+#include "cuboid.h"
 #include "data.h"
 
-short sizeOf(char *p);
-short atoi(char *p, unsigned char size, int *out);
-void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2);
+short   sizeOf(char *p);
+short   atoi(char *p, unsigned char size, int *out);
+void    solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2);
+void    debug(Cuboid *c);
 
 int main(){
-
     unsigned int answer1, answer2; 
     printf("Welcome to AoC 2015 - Day %d\n", DAY);
     printf("======================================\n");
@@ -45,25 +45,23 @@ void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
                     break;
                 }
             }
-            Present box = { length, width, height };
-            *a1 += surface(box) + slack(box);
-            *a2 += ribbon(box) + bow(box);
-            /*printf(
-                "box[%d]\n\tdimens:\t%s\n\tlength:\t%d\n\twidth:\t%d\n\theight:\t%d\n\tsurfac:\t%d\n\tslack:\t%d\n\tribbon:\t%d\n\tvolume:\t%d\n"
-                , b
-                , tmp
-                , length
-                , width
-                , height
-                , surface(box)
-                , slack(box)
-                , ribbon(box)
-                , bow(box)
-            );*/
+            Cuboid present = { 
+                .id                     = b
+                , .dimensions           = tmp
+                , .length               = length
+                , .width                = width
+                , .height               = height
+                , .surface_area         = 0
+                , .min_face_area        = 0
+                , .min_face_perimeter   = 0
+                , .volume               = 0 
+            };
+            cuboid_init(&present);            
+            /*debug(&present);*/
+            *a1 += present.surface_area + present.min_face_area;
+            *a2 += present.min_face_perimeter + present.volume;
         } else tmp[z++] = *(p + i);
-    
     }
-    printf("\n");
 }
 
 short atoi(char *p, unsigned char size, int *out){
@@ -82,4 +80,19 @@ short sizeOf(char *p){
     for(i = 0; i < MAX_INPUT_SIZE ; i++)
         if(*(p + i) != '\0') size++; else break; 
     return size;
+}
+
+void debug(Cuboid *c){
+    printf(
+        "box[%d]\n\tdimens:\t%s\n\tlength:\t%d\n\twidth:\t%d\n\theight:\t%d\n\tsurfac:\t%d\n\tslack:\t%d\n\tribbon:\t%d\n\tvolume:\t%d\n"
+        , (*c).id
+        , (*c).dimensions
+        , (*c).length
+        , (*c).width
+        , (*c).height
+        , (*c).surface_area
+        , (*c).min_face_area
+        , (*c).min_face_perimeter
+        , (*c).volume
+    );
 }

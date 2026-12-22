@@ -77,7 +77,7 @@ height  (h) 10
 4 + 10 = 15
 ##########################################################
 
-Answer: 
+Answer: 3783758 
 
 RUN:
 clear && make -C ~/AoC/2015/Day2 clean -s && make -C ~/AoC/2015/Day2 -s && ~/AoC/2015/Day2/2015D2 
