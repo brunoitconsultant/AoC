@@ -24,8 +24,7 @@ void solve(char *p, int size, short *a1, short *a2){
     for(i = 0; i < size; i++)
         if      (*(p + i) == '(')   { (*a1)++; }
         else if (*(p + i) == ')')   { if(--(*a1) == -1 && *a2 == 0) *a2 = (i + 1); }
-        else                        { ; }
-    
+        else                        { ; } 
 }
 
 short sizeOf(char *p){
