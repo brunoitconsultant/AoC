@@ -47,8 +47,19 @@ void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
             }
             Present box = { length, width, height };
             *a1 += surface(box) + slack(box);
-            *a2 += 0;
-            printf("box[%d]\n\tdimens:\t%s\n\tlength:\t%d\n\twidth:\t%d\n\theight:\t%d\n\tsurfac:\t%d\n\tslack:\t%d\n", b, tmp, length, width, height, surface(box), slack(box));
+            *a2 += ribbon(box) + bow(box);
+            /*printf(
+                "box[%d]\n\tdimens:\t%s\n\tlength:\t%d\n\twidth:\t%d\n\theight:\t%d\n\tsurfac:\t%d\n\tslack:\t%d\n\tribbon:\t%d\n\tvolume:\t%d\n"
+                , b
+                , tmp
+                , length
+                , width
+                , height
+                , surface(box)
+                , slack(box)
+                , ribbon(box)
+                , bow(box)
+            );*/
         } else tmp[z++] = *(p + i);
     
     }
