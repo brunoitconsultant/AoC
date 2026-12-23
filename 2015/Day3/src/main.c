@@ -23,11 +23,13 @@ int main(){
 void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
     unsigned int i;
     for(i = 0; i < size; i++)
-        if      (*(p + i) == '^')   { (*a1)=move(); }
-        else if (*(p + i) == '>')   { (*a1)=move(); }
-        else if (*(p + i) == 'v')   { (*a2)=move(); }
-        else if (*(p + i) == '<')   { (*a2)=move(); }
-        else                        { ; }
+        if      (*(p + i) == '^')   { move(&north,  &now); }
+        else if (*(p + i) == '>')   { move(&east,   &now); }
+        else if (*(p + i) == 'v')   { move(&south,  &now); }
+        else if (*(p + i) == '<')   { move(&west,   &now); }
+        else                        { ; } 
+    *a1 = now.x;
+    *a2 = now.y;
 }
 
 short sizeOf(char *p){
