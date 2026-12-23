@@ -1,4 +1,5 @@
 #include "map.h"
+#include "utils.h"
 
 const   Coordinate north    = { .x = 0  , .y = 1  };
 const   Coordinate east     = { .x = 1  , .y = 0  };
