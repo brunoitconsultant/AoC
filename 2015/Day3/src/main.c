@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include "puzzle.h"
+#include "map.h"
 #include "data.h"
 
 short   sizeOf(char *p);
@@ -22,10 +23,10 @@ int main(){
 void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
     unsigned int i;
     for(i = 0; i < size; i++)
-        if      (*(p + i) == '^')   { (*a1)+=0; }
-        else if (*(p + i) == '>')   { (*a1)+=0; }
-        else if (*(p + i) == 'v')   { (*a2)+=0; }
-        else if (*(p + i) == '<')   { (*a2)+=0; }
+        if      (*(p + i) == '^')   { (*a1)=move(); }
+        else if (*(p + i) == '>')   { (*a1)=move(); }
+        else if (*(p + i) == 'v')   { (*a2)=move(); }
+        else if (*(p + i) == '<')   { (*a2)=move(); }
         else                        { ; }
 }
 
