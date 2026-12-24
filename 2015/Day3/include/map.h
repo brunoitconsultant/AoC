@@ -1,6 +1,7 @@
 typedef struct{
-    short x;
-    short y;
+    short           x;
+    short           y;
+    unsigned int    point;
 } Coordinate;
 
 extern const   Coordinate north;

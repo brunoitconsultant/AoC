@@ -24,7 +24,8 @@ int main(){
 
 void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
     unsigned int i;
-    /*debug(&now, 0, 's');*/
+    move(&now,  &now);
+    debug(&now, 0, 's');
     for(i = 0; i < size; i++){
         if      (*(p + i) == '^')   { move(&north,  &now); }
         else if (*(p + i) == '>')   { move(&east,   &now); }
@@ -45,16 +46,5 @@ short sizeOf(char *p){
 }
 
 void debug(const Coordinate *c, unsigned short s, unsigned char m){
-
-    unsigned char _x[100], _y[100], _sep[2], _x_y[100];
-    unsigned int hash;
-    _sep[0] = ';'; 
-    itoa((*c).x, _x);
-    itoa((*c).y, _y);
-    concat(_x, _x_y);
-    concat(_sep, _x_y);
-    concat(_y, _x_y);
-    hash = djb2(_x_y);
-
-    printf("Move[%d]:\n\tCoordenate:\t%c\n\tCurr X:\t\t%d\n\tCurr Y:\t\t%d\n\tX & Y:\t\t%s\n\tHash:\t\t%d\n", s, m, (*c).x, (*c).y, _x_y, hash);
+    printf("Move[%d]:\n\tDirection:\t%c\n\tX:\t\t%d\n\tY:\t\t%d\n\tPoint:\t\t%d\n", s, m, (*c).x, (*c).y, (*c).point);
 }
