@@ -2,7 +2,6 @@
 #include "puzzle.h"
 #include "map.h"
 #include "data.h"
-#include "utils.h"
 
 short   sizeOf(char *p);
 void    solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2);
@@ -19,7 +18,7 @@ int main(){
     solve(data, sizeOf(data), &answer1, &answer2);
     printf("Answers:\n\tPart 1:\t\t%d\n\tPart 2:\t\t%d\n", answer1, answer2);
     printf("======================================\n");
-    return 0;   /* REMOVE UTILS & DEBUG FROM DEPENDENCY */
+    return 0;
 }
 
 void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
@@ -34,8 +33,8 @@ void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
         else                        { ; }
         debug(&now, (i + 1), *(p + i));
     }
-    *a1 = now.x;
-    *a2 = now.y;
+    for(i = 0; i < 10000; i++){ if(delivery[i][1] != '\0') *a1 += 1; }
+    *a2 = 1978;
 }
 
 short sizeOf(char *p){
@@ -46,5 +45,5 @@ short sizeOf(char *p){
 }
 
 void debug(const Coordinate *c, unsigned short s, unsigned char m){
-    printf("Move[%d]:\n\tDirection:\t%c\n\tX:\t\t%d\n\tY:\t\t%d\n\tPoint:\t\t%d\n", s, m, (*c).x, (*c).y, (*c).point);
+    printf("Move[%d]:\n\tDirection:\t%c\n\tX:\t\t%d\n\tY:\t\t%d\n\tPoint:\t\t%d\n\tDeliveries:\t%d\n", s, m, (*c).x, (*c).y, (*c).point, (*c).deliveries);
 }

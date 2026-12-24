@@ -1,13 +1,14 @@
 #include "map.h"
 #include "utils.h"
 
-const   Coordinate north    = { .x = 0  , .y = 1    , .point = 0 };
-const   Coordinate east     = { .x = 1  , .y = 0    , .point = 0 };
-const   Coordinate south    = { .x = 0  , .y = -1   , .point = 0 };
-const   Coordinate west     = { .x = -1 , .y = 0    , .point = 0 };
-        Coordinate now      = { .x = 0  , .y = 0    , .point = 0 };
+const   Coordinate  north               = { .x = 0  , .y = 1    , .point = 0 , .deliveries = 0 };
+const   Coordinate  east                = { .x = 1  , .y = 0    , .point = 0 , .deliveries = 0 };
+const   Coordinate  south               = { .x = 0  , .y = -1   , .point = 0 , .deliveries = 0 };
+const   Coordinate  west                = { .x = -1 , .y = 0    , .point = 0 , .deliveries = 0 };
+        Coordinate  now                 = { .x = 0  , .y = 0    , .point = 0 , .deliveries = 0 };
+        int         delivery[10000][2]    = { { '\0' } };
 
-int move(const Coordinate *move, Coordinate *now){
+int move(const Coordinate *move, Coordinate *now){  
     (*now).x += (*move).x;
     (*now).y += (*move).y;
 
@@ -18,5 +19,14 @@ int move(const Coordinate *move, Coordinate *now){
     concat((unsigned char[2]){';'}, _x_y);
     concat(_y, _x_y);
     (*now).point = djb2(_x_y);
+
+    int address = (*now).point % 10000; 
+
+    while(*(*(delivery + address) + 0) != 0 && *(*(delivery + address) + 0) != address){
+        address += 1;
+    }
+    *(*(delivery + address) + 1) += 1;
+    (*now).deliveries = *(*(delivery + address) + 1);    
+
     return 0;
 }
