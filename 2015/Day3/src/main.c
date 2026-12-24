@@ -33,7 +33,7 @@ void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
         else                        { ; }
         debug(&now, (i + 1), *(p + i));
     }
-    for(i = 0; i < 10000; i++){ if(delivery[i][1] != '\0') *a1 += 1; }
+    for(i = 0; i < 100000; i++){ if(delivery[i][1] != '\0') *a1 += 1; }
     *a2 = 1978;
 }
 
