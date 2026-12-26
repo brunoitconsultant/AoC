@@ -13,11 +13,11 @@ int move(const Coordinate *move, Coordinate *now){
     (*now).x += (*move).x;
     (*now).y += (*move).y;
 
-    unsigned char _x[5], _y[5], _x_y[1000000];
+    unsigned char _x[3], _y[3], _x_y[7];
     itoa((*now).x, _x);
     itoa((*now).y, _y);
     concat(_x, _x_y);
-    concat((unsigned char[2]){';'}, _x_y);
+    concat((unsigned char[2]){';', '\0'}, _x_y);
     concat(_y, _x_y);
     (*now).point = djb2(_x_y);
 
