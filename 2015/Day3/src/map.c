@@ -21,7 +21,7 @@ int move(const Coordinate *move, Coordinate *now){
     concat(_y, _x_y);
     (*now).point = djb2(_x_y);
 
-    int address = (*now).point % MAX_DELIVERIES; 
+    unsigned int address = (*now).point % MAX_DELIVERIES; 
 
     while(*(*(delivery + address) + 0) != 0 && *(*(delivery + address) + 0) != (*now).point){
         address += 1;

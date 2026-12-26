@@ -1,4 +1,4 @@
-#define     MAX_DELIVERIES 4000
+#define     MAX_DELIVERIES 3400
 typedef struct{
     short                   x;
     short                   y;

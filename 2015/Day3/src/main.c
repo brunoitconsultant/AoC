@@ -22,16 +22,16 @@ int main(){
 }
 
 void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
-    unsigned int i, _test = 1;
+    unsigned int i, _test = 0;
     move(&now,  &now);
-    debug(&now, 0, 's');
+    /*debug(&now, 0, 's');*/
     for(i = 0; i < size; i++){
         if      (*(p + i) == '^')   { move(&north,  &now); }
         else if (*(p + i) == '>')   { move(&east,   &now); }
         else if (*(p + i) == 'v')   { move(&south,  &now); }
         else if (*(p + i) == '<')   { move(&west,   &now); }
         else                        { ; }
-        if(i <= _test) debug(&now, (i + 1), *(p + i));
+        if(i < _test) debug(&now, (i + 1), *(p + i));
     }
     for(i = 0; i < MAX_DELIVERIES; i++){ if(delivery[i][1] != '\0') *a1 += 1; }
     /*
