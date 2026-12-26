@@ -22,7 +22,7 @@ int main(){
 }
 
 void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
-    unsigned int i;
+    unsigned int i, _test = 1;
     move(&now,  &now);
     debug(&now, 0, 's');
     for(i = 0; i < size; i++){
@@ -31,9 +31,12 @@ void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
         else if (*(p + i) == 'v')   { move(&south,  &now); }
         else if (*(p + i) == '<')   { move(&west,   &now); }
         else                        { ; }
-        debug(&now, (i + 1), *(p + i));
+        if(i <= _test) debug(&now, (i + 1), *(p + i));
     }
-    for(i = 0; i < 100000; i++){ if(delivery[i][1] != '\0') *a1 += 1; }
+    for(i = 0; i < MAX_DELIVERIES; i++){ if(delivery[i][1] != '\0') *a1 += 1; }
+    /*
+        2572 is the right anwswer (part1)
+    */
     *a2 = 1978;
 }
 
