@@ -18,6 +18,9 @@ int main(){
     solve(data, sizeOf(data), &answer1, &answer2);
     printf("Answers:\n\tPart 1:\t\t%d\n\tPart 2:\t\t%d\n", answer1, answer2);
     printf("======================================\n");
+    
+    char puz[] = "2015" "D1";
+    printf("assert: %d\n", assert(puz, (sizeof(puz) / sizeof(*puz))));
     return 0;
 }
 
