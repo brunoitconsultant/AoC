@@ -2,25 +2,25 @@
 #include "puzzle.h"
 #include "map.h"
 #include "data.h"
+#include "assert.h"
+#include "utils.h"
 
-short   sizeOf(char *p);
 void    solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2);
-void    debug(const Coordinate *c, unsigned short s, unsigned char m, unsigned short employee);
+void    debug(const Coordinate *c, unsigned short s, char m, unsigned short employee);
 
 int main(){
     unsigned int answer1, answer2; 
-    printf("Welcome to AoC 2015 - Day %d\n", DAY);
+    printf("Welcome to AoC %s - Day %s\n", YEAR, DAY);
     printf("======================================\n");
     printf("Puzzle Data:\n\tAddress:\t%p\n", (void*)data);
     printf("\tPoints to:\t%p\n", (void*)&data);
-    printf("\tSize:\t\t%d\n", sizeOf(data));
+    printf("\tSize:\t\t%d\n", str_len(data));
     printf("======================================\n");
-    solve(data, sizeOf(data), &answer1, &answer2);
+    solve(data, str_len(data), &answer1, &answer2);
     printf("Answers:\n\tPart 1:\t\t%d\n\tPart 2:\t\t%d\n", answer1, answer2);
     printf("======================================\n");
-    
-    char puz[] = "2015" "D1";
-    printf("assert: %d\n", assert(puz, (sizeof(puz) / sizeof(*puz))));
+    printf("Tests:\n\tPart 1:\t\t%s\n\tPart 2:\t\t%s\n", (assert(answer1, ANSWER_1) == 0 ? "Pass" : "Fail"), (assert(answer2, ANSWER_2) == 0 ? "Pass" : "Fail"));
+    printf("======================================\n");
     return 0;
 }
 
@@ -57,13 +57,6 @@ void solve(char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
     for(i = 0; i < MAX_DELIVERIES; i++){ if(delivery[i][1] != '\0') *a2 += 1; }
 }
 
-short sizeOf(char *p){
-    unsigned int i, size = 0;
-    for(i = 0; i < MAX_INPUT_SIZE ; i++)
-        if(*(p + i) != '\0') size++; else break; 
-    return size;
-}
-
-void debug(const Coordinate *c, unsigned short s, unsigned char m, unsigned short employee){
+void debug(const Coordinate *c, unsigned short s, char m, unsigned short employee){
     printf("Move[%d]:\n\tDirection:\t%c\n\tEmployee:\t%d\n\tX:\t\t%d\n\tY:\t\t%d\n\tDelivery:\t%d\n\tPresents:\t%d\n", s, m, employee, (*c).x, (*c).y, (*c).delivery, (*c).presents);
 }

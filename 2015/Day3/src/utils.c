@@ -1,13 +1,13 @@
 #include "utils.h"
 
-void concat(const unsigned char *in, unsigned char *out){
+void concat(const char *in, char *out){
     unsigned short i, p = 0;
     for(i = 0; *(out+ i) != '\0'; i++)  *(out + (p++)) = *(out + i);
     for(i = 0; *(in + i) != '\0'; i++)  *(out + (p++)) = *(in  + i);
     *(out + p) = '\0';
 }
 
-void itoa(int in, unsigned char *out){
+void itoa(int in, char *out){
     short mod = 10, i = 10, x = 0, negative = 0;
     char tmp[10] = { '\0' };
     if(in < 0){ negative = 1; in *= -1; }
@@ -24,9 +24,15 @@ void itoa(int in, unsigned char *out){
     *(out + (++x)) = '\0';
 }
 
-unsigned int djb2(const unsigned char *in){
+unsigned int djb2(const char *in){
     unsigned int hash = 5381, i;
     for(i = 0; *(in + i) != '\0'; i++) hash = ((hash << 5) + hash) + *(in + i);
     return hash;
 }
 
+short str_len(const char *p){
+    unsigned int i;
+    for(i = 0; *(p + i) != '\0' ; i++)
+        if(*(p + i) != '\0') ; else break;
+    return i;
+}

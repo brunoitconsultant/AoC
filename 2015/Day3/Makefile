@@ -8,6 +8,7 @@ CFLAGS = \
 	-Wall \
 	-Wextra \
 	-Wuninitialized \
+    -Werror=implicit-function-declaration \
 	-O0 \
 	-g \
 	-fsanitize=address,undefined \

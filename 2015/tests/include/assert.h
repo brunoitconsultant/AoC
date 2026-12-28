@@ -1,1 +1,1 @@
-int assert(char *p, unsigned short size);
+int assert(const int test, const int answer);

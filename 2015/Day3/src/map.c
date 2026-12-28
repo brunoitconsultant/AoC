@@ -23,11 +23,11 @@ int move(const Coordinate *move, Coordinate *now){
     (*now).x += (*move).x;
     (*now).y += (*move).y;
 
-    unsigned char _x[10] = { '\0' }, _y[10] = { '\0' }, _x_y[15] = { '\0' };
+    char _x[10] = { '\0' }, _y[10] = { '\0' }, _x_y[15] = { '\0' };
     itoa((*now).x, _x);
     itoa((*now).y, _y);
     concat(_x, _x_y);
-    concat((unsigned char[2]){';', '\0'}, _x_y);
+    concat((char[2]){';', '\0'}, _x_y);
     concat(_y, _x_y);
     (*now).delivery = djb2(_x_y);
 
