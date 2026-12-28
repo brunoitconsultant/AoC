@@ -1,7 +1,6 @@
 #include <stdio.h>
 #include "utils.h"
-#include "input.h"
-#include "assert.h"
+#include "puzzle.h"
 #include "2015D3.h"
 
 int main(){

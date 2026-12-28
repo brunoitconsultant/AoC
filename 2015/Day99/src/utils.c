@@ -30,9 +30,13 @@ unsigned int djb2(const char *in){
     return hash;
 }
 
-short str_len(const char *p){
+unsigned short str_len(const char *p){
     unsigned int i;
     for(i = 0; *(p + i) != '\0' ; i++)
         if(*(p + i) != '\0') ; else break;
     return i;
+}
+
+int assert(int test, const int answer){
+    return (test - answer);
 }
