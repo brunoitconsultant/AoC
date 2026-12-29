@@ -1,8 +1,8 @@
 typedef struct{
     unsigned int    year;
     unsigned int    day;
-    unsigned int    part1;
-    unsigned int    part2;
+    int             answer1;
+    int             answer2;
     const char      *input;
 } Puzzle;
 
@@ -10,6 +10,28 @@ enum puzzle{
     _20151          = 20151
     , _20152        = 20152
     , _20153        = 20153
+    , _20154        = 20154
+    , _20155        = 20155
+    , _20156        = 20156
+    , _20157        = 20157
+    , _20158        = 20158
+    , _20159        = 20159
+    , _201510       = 201510
+    , _201511       = 201511
+    , _201512       = 201512
+    , _201513       = 201513
+    , _201514       = 201514
+    , _201515       = 201515
+    , _201516       = 201516
+    , _201517       = 201517
+    , _201518       = 201518
+    , _201519       = 201519
+    , _201520       = 201520
+    , _201521       = 201521
+    , _201522       = 201522
+    , _201523       = 201523
+    , _201524       = 201524
+    , _201525       = 201525
 };
 
-void puzzle_init(short id, Puzzle *puzzle);
+void puzzle_init(unsigned int id, Puzzle *puzzle);
