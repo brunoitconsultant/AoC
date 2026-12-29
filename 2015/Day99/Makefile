@@ -18,7 +18,7 @@ TARGET  := $(YEAR)D$(DAY)
 
 SRCS        = $(wildcard src/*.c)
 HDRS        = $(wildcard include/*.h)
-DATA        = $(wildcard data/*.h)
+DAATA       = $(wildcard data/*.h)
 
 all: $(TARGET)
 
