@@ -7,9 +7,10 @@ void concat(const char *in, char *out){
     *(out + p) = '\0';
 }
 
-void atoi(const char *p, unsigned int size, int *out){
-    int i, factor = 1;
+void atoi(const char *p, /*unsigned int size, */int *out){
+    int i, factor = 1, size = 0;
     *out = 0;
+    for(i = 0; *(p + i) != '\0'; i++) size++;   /*new - not working!!*/
     for(i = (size - 1); i >= 0; i--){
         if ((*(p + i) - '0' >= 0) && (*(p + i) - '0' <= 9))
             *out += ((factor *= 10) / 10) * (*(p + i) - '0');
