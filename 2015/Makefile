@@ -12,9 +12,8 @@ CFLAGS = \
 	-fsanitize=address,undefined \
 	-mcmodel=medium
 
-YEAR    := $(notdir $(patsubst %/,%,$(dir $(CURDIR))))
-DAY     := $(subst Day,,$(notdir $(CURDIR)))
-TARGET  := $(YEAR)D$(DAY)
+YEAR   := $(notdir $(CURDIR))
+TARGET  := $(YEAR)
 
 SRCS        = $(wildcard src/*.c)
 HDRS        = $(wildcard include/*.h)
