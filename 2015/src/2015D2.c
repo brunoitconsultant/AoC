@@ -45,9 +45,9 @@ static void volume(Cuboid *c){
 }
 
 void solve20152(const char *p, unsigned int size, int *a1, int *a2){
-    unsigned int i, b, c1, c2, c3, d, z, length, width, height;
-    i = b = c1 = c2 = c3 = d = z = length = width = height = 0;
-    char tmp[100] = { '\0' };
+    unsigned int i, ii, b, c1, c2, c3, d, z, length, width, height;
+    i = ii = b = c1 = c2 = c3 = d = z = length = width = height = 0;
+    char tmp[100] = { '\0' }, v[100] = { '\0' };
 
     for(i = 0; i < (size + 1); i++){
         if (*(p + i) == ' ' || *(p + i) == '\0'){
@@ -56,14 +56,20 @@ void solve20152(const char *p, unsigned int size, int *a1, int *a2){
                 if(tmp[d] != 'x' && tmp[d] != '\0')
                     c2++;
                 else if (tmp[d] == 'x'){
-                    tmp[d+1] = '\0';    /*new - not working!!*/
-                    if(c3 == 0)
-                        atoi((tmp + c1), /*c2, */(int*)&length);
-                    else if(c3 == 1)
-                        atoi((tmp + c1), /*c2, */(int*)&width);
+                    if(c3 == 0){
+                        for(ii = 0; ii < c2; ii++) *(v + ii) = *(tmp + (c1 + ii));
+                        atoi(v, (int*)&length);
+                        for(ii = 0; ii < 100; ii++) *(v + ii) = '\0';
+                    }else if(c3 == 1){
+                        for(ii = 0; ii < c2; ii++) *(v + ii) = *(tmp + (c1 + ii));
+                        atoi(v, (int*)&width);
+                        for(ii = 0; ii < 100; ii++) *(v + ii) = '\0';
+                    }
                     c1 = d + 1; c2 = 0, c3++;
                 }else if (tmp[d] == '\0'){
-                    atoi((tmp + c1), /*c2, */(int*)&height);
+                    for(ii = 0; ii < c2; ii++) *(v + ii) = *(tmp + (c1 + ii));
+                    atoi(v, (int*)&height);
+                    for(ii = 0; ii < 100; ii++) *(v + ii) = '\0';
                     c1 = c2 = c3 = 0; b++;
                     break;
                 }

@@ -7,13 +7,13 @@ void concat(const char *in, char *out){
     *(out + p) = '\0';
 }
 
-void atoi(const char *p, /*unsigned int size, */int *out){
+void atoi(const char *in, int *out){
     int i, factor = 1, size = 0;
     *out = 0;
-    for(i = 0; *(p + i) != '\0'; i++) size++;   /*new - not working!!*/
+    for(i = 0; *(in + i) != '\0'; i++) size++;
     for(i = (size - 1); i >= 0; i--){
-        if ((*(p + i) - '0' >= 0) && (*(p + i) - '0' <= 9))
-            *out += ((factor *= 10) / 10) * (*(p + i) - '0');
+        if ((*(in + i) - '0' >= 0) && (*(in + i) - '0' <= 9))
+            *out += ((factor *= 10) / 10) * (*(in + i) - '0');
         else *out = 0; 
     }
 }
@@ -41,10 +41,10 @@ unsigned int djb2(const char *in){
     return hash;
 }
 
-unsigned short str_len(const char *p){
+unsigned short str_len(const char *in){
     unsigned int i;
-    for(i = 0; *(p + i) != '\0' ; i++)
-        if(*(p + i) != '\0') ; else break;
+    for(i = 0; *(in + i) != '\0' ; i++)
+        if(*(in + i) != '\0') ; else break;
     return i;
 }
 
