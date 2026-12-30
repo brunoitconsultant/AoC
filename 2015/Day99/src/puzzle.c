@@ -11,8 +11,8 @@ void puzzle_init(unsigned int id, Puzzle *puzzle){
     }else if(id == 20152){
         (*puzzle).year      = 2015;
         (*puzzle).day       = 2;
-        (*puzzle).answer1   = -1978;
-        (*puzzle).answer2   = -1978;
+        (*puzzle).answer1   = 1588178;
+        (*puzzle).answer2   = 3783758;
         (*puzzle).input     = d20152;
     }else if(id == 20153){
         (*puzzle).year      = 2015;

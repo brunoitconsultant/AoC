@@ -7,6 +7,16 @@ void concat(const char *in, char *out){
     *(out + p) = '\0';
 }
 
+void atoi(char *p, unsigned int size, int *out){
+    int i, factor = 1;
+    *out = 0;
+    for(i = (size - 1); i >= 0; i--){
+        if ((*(p + i) - '0' >= 0) && (*(p + i) - '0' <= 9))
+            *out += ((factor *= 10) / 10) * (*(p + i) - '0');
+        else *out = 0; 
+    }
+}
+
 void itoa(int in, char *out){
     short mod = 10, i = 10, x = 0, negative = 0;
     char tmp[10] = { '\0' };
