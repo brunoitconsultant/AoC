@@ -7,7 +7,7 @@ void concat(const char *in, char *out){
     *(out + p) = '\0';
 }
 
-void atoi(char *p, unsigned int size, int *out){
+void atoi(const char *p, unsigned int size, int *out){
     int i, factor = 1;
     *out = 0;
     for(i = (size - 1); i >= 0; i--){
