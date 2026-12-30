@@ -3,6 +3,7 @@ CFLAGS = \
 	-std=c89 \
 	-Iinclude \
 	-Idata \
+	-Imd5 \
 	-Wall \
 	-Wextra \
 	-Wuninitialized \
@@ -12,12 +13,12 @@ CFLAGS = \
 	-fsanitize=address,undefined \
 	-mcmodel=medium
 
-YEAR   := $(notdir $(CURDIR))
+YEAR    := $(notdir $(CURDIR))
 TARGET  := $(YEAR)
 
-SRCS        = $(wildcard src/*.c)
-HDRS        = $(wildcard include/*.h)
-DAATA       = $(wildcard data/*.h)
+SRCS    = $(wildcard src/*.c)       $(wildcard md5/*.c)
+HDRS    = $(wildcard include/*.h)   $(wildcard md5/*.h)
+DATA    = $(wildcard data/*.h)
 
 all: $(TARGET)
 
