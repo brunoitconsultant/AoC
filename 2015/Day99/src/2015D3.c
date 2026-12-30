@@ -51,7 +51,7 @@ int move(const Coordinate *move, Coordinate *now){
     return 0;
 }
 
-void solve(const char *p, unsigned int size, unsigned int *a1, unsigned int *a2){
+void solve20153(const char *p, unsigned int size, int *a1, int *a2){
     unsigned int i;
     int employee = 1;
     init();
