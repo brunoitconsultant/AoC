@@ -8,9 +8,9 @@
 void run(int p);
 
 int main(){
-    run(20151);
-    run(20152);
-    run(20153);
+    run(_20151);
+    run(_20152);
+    run(_20153);
     return 0;
 }
 
@@ -24,11 +24,11 @@ void run(int p){
     printf("Puzzle Data:\n\tAddress:\t%p\n", (void*)puzzle.input);
     printf("\tPoints to:\t%p\n", (void*)&puzzle.input);
     printf("\tSize:\t\t%d\n", str_len(puzzle.input));
-    if      (p == 20151)
+    if      (p == _20151)
         solve20151(puzzle.input, str_len(puzzle.input), &answer1, &answer2);
-    else if (p == 20152)
+    else if (p == _20152)
         solve20152(puzzle.input, str_len(puzzle.input), &answer1, &answer2);
-    else if (p == 20153)
+    else if (p == _20153)
         solve20153(puzzle.input, str_len(puzzle.input), &answer1, &answer2);
     printf("Answers:\n\tPart 1:\t\t%d\n\tPart 2:\t\t%d\n", answer1, answer2);
     printf("Tests:\n\tPart 1:\t\t%s\n\tPart 2:\t\t%s\n\n\n", (assert(answer1, puzzle.answer1) == 0 ? "Pass" : "Fail"), (assert(answer2, puzzle.answer2) == 0 ? "Pass" : "Fail"));
